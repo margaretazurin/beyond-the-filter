@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Beyond the Filter is an interactive concept app about gender expectations, digital identity, and self-expression.">
+  <title>Beyond the Filter | Your Identity, Your Rules</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" data-screen="home">beyond the filter <span>✳</span></a>
+      <span class="tiny-tag">A DIGITAL SELF-EXPRESSION PROJECT</span>
+    </header>
+
+    <section id="home" class="screen active">
+      <p class="eyebrow">WELCOME TO YOUR SPACE ♡</p>
+      <h1>Your identity.<br><em>Your rules.</em></h1>
+      <p class="intro">A little space to explore, express, and challenge the expectations placed on women online.</p>
+      <div class="hero-card">
+        <span class="sticker s1">✿</span><span class="sticker s2">♡</span>
+        <p class="eyebrow">A REMINDER</p>
+        <h2>You are more than a profile.</h2>
+        <p>Your interests, appearance, and personality do not have to fit anyone else's expectations.</p>
+      </div>
+      <div class="note-card"><span>Today's reminder</span><h3>“You don't owe the internet a version of yourself.”</h3><small>Digital identity · Boundaries · Self-expression</small></div>
+      <div class="quick-links">
+        <button class="primary" data-go="story">Try an interactive story <span>↗</span></button>
+        <button class="secondary" data-go="community">Send someone encouragement ♡</button>
+      </div>
+    </section>
+
+    <section id="explore" class="screen">
+      <p class="eyebrow">LEARN · NOTICE · QUESTION</p>
+      <h1>Explore the<br><em>issue.</em></h1>
+      <p class="intro">Small things that reveal bigger gender expectations online.</p>
+      <article class="topic lilac"><span class="number">01 / APPEARANCE EXPECTATIONS</span><h2>“Why does she look like that?”</h2><p>Women are often judged based on beauty standards and their appearance in online spaces.</p><b>♡ &nbsp; ✧</b></article>
+      <article class="topic blue"><span class="number">02 / GENDER STEREOTYPES</span><h2>“That's not for girls.”</h2><p>Interests such as gaming, technology, and leadership can be unfairly associated with particular genders.</p><b>☆ &nbsp; 🎮</b></article>
+      <article class="topic peach"><span class="number">03 / ONLINE JUDGMENT</span><h2>“What will people think?”</h2><p>Fear of criticism can influence what women choose to post or keep private.</p><b>♡ &nbsp; ☁</b></article>
+    </section>
+
+    <section id="story" class="screen">
+      <p class="eyebrow">INTERACTIVE STORIES · CHOOSE YOUR PATH</p>
+      <h1>Stories that<br><em>sound familiar.</em></h1>
+      <p class="intro">Explore everyday situations shaped by gender expectations. Your choices lead to different reflections.</p>
+      <div class="story-list">
+        <button class="story-option" data-open-story="1"><span class="story-emoji">🎮</span><span><b>01 · Not just a boys' hobby</b><small>Gaming, interests, and stereotypes</small></span><span class="story-arrow">↗</span></button>
+        <button class="story-option" data-open-story="2"><span class="story-emoji">📸</span><span><b>02 · The perfect picture</b><small>Beauty standards and online judgment</small></span><span class="story-arrow">↗</span></button>
+        <button class="story-option" data-open-story="3"><span class="story-emoji">🎨</span><span><b>03 · Post it or hide it?</b><small>Self-expression and digital boundaries</small></span><span class="story-arrow">↗</span></button>
+      </div>
+      <div id="storyPlayer" class="story-player" hidden>
+        <button class="back-link" id="backToStories">← All stories</button>
+        <p class="eyebrow" id="storyNumber">STORY 01</p>
+        <h2 id="storyTitle" class="story-title">Meet Alex.</h2>
+        <div class="story-card">
+          <div class="avatar" id="storyAvatar">A<span>✦</span></div>
+          <p id="storyIntro"></p>
+          <div class="mini-stickers" id="storyStickers">🎨 ☆ ♡</div>
+        </div>
+        <h2 class="question" id="storyQuestion"></h2>
+        <div class="choices" id="storyChoices"></div>
+        <button class="primary" id="storySubmit">Explore the choice ↗</button>
+        <div id="storyOutcome" class="outcome" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="stickers" class="screen">
+      <p class="eyebrow">MAKE IT YOURS ♡</p>
+      <h1>Sticker<br><em>corner.</em></h1>
+      <p class="intro">Choose a sticker that represents how you want to express yourself.</p>
+      <div class="sticker-grid" id="stickerGrid">
+        <button class="sticker-choice selected" data-sticker="♡">♡</button>
+        <button class="sticker-choice" data-sticker="✿">✿</button>
+        <button class="sticker-choice" data-sticker="☆">☆</button>
+        <button class="sticker-choice" data-sticker="✨">✨</button>
+        <button class="sticker-choice" data-sticker="☁">☁</button>
+        <button class="sticker-choice" data-sticker="🎨">🎨</button>
+        <button class="sticker-choice" data-sticker="🎮">🎮</button>
+        <button class="sticker-choice" data-sticker="🦋">🦋</button>
+        <button class="sticker-choice" data-sticker="🌷">🌷</button>
+      </div>
+      <div class="sticker-preview"><div id="chosenSticker">♡</div><h2>This is my expression.</h2><p>My identity cannot be defined by stereotypes.</p></div>
+      <p class="small-note" id="stickerMessage">Your sticker is ready for your expression board.</p>
+    </section>
+
+    <section id="community" class="screen">
+      <p class="eyebrow">A KINDER CORNER OF THE INTERNET ♡</p>
+      <h1>Pass it<br><em>forward.</em></h1>
+      <p class="intro">Leave a thoughtful message that reminds someone they deserve space to be themselves.</p>
+      <form id="encourageForm" class="form-card">
+        <label for="encourageName">Your display name</label>
+        <input id="encourageName" maxlength="24" placeholder="e.g. creative soul">
+        <label for="encourageMessage">Your encouraging message</label>
+        <textarea id="encourageMessage" maxlength="180" required placeholder="Your interests are valid. Keep creating, exploring, and being yourself..."></textarea>
+        <p class="small-note">Please keep messages kind. This demo adds your note to the community wall on this device only.</p>
+        <button class="primary" type="submit">Share encouragement ♡</button>
+      </form>
+      <h2 class="section-heading">Community notes</h2>
+      <div id="communityWall" class="community-wall" aria-live="polite">
+        <article class="community-note"><span>✿ FROM THE COMMUNITY</span><p>You deserve to take up space, online and offline. Keep being curious.</p><small>— a fellow creative</small></article>
+        <article class="community-note"><span>♡ A LITTLE REMINDER</span><p>Your hobbies do not need to fit anyone else's idea of what is feminine.</p><small>— another user</small></article>
+      </div>
+    </section>
+
+    <section id="profile" class="screen">
+      <p class="eyebrow">YOUR SPACE · YOUR STORY</p>
+      <h1>My <em>profile.</em></h1>
+      <div class="profile-card">
+        <div class="profile-avatar" id="profileInitial">🌷</div>
+        <div><h2 id="profileDisplayName">Your name</h2><p id="profileBioDisplay">Write a little something about yourself.</p></div>
+        <span class="profile-sparkle">✧</span>
+      </div>
+      <div class="avatar-picker">
+        <h2>Choose your profile picture</h2>
+        <p class="small-note">Pick an avatar that feels like you. You can change it anytime.</p>
+        <div class="avatar-options" id="avatarOptions">
+          <button type="button" class="avatar-choice selected" data-avatar="🌷" aria-label="Tulip avatar">🌷</button>
+          <button type="button" class="avatar-choice" data-avatar="🐰" aria-label="Bunny avatar">🐰</button>
+          <button type="button" class="avatar-choice" data-avatar="🦋" aria-label="Butterfly avatar">🦋</button>
+          <button type="button" class="avatar-choice" data-avatar="🐱" aria-label="Cat avatar">🐱</button>
+          <button type="button" class="avatar-choice" data-avatar="🌙" aria-label="Moon avatar">🌙</button>
+          <button type="button" class="avatar-choice" data-avatar="🧸" aria-label="Teddy bear avatar">🧸</button>
+        </div>
+        <p class="small-note" id="avatarMessage">Your selected avatar: 🌷</p>
+      </div>
+      <form id="profileForm" class="form-card">
+        <h2>Edit your profile</h2>
+        <label for="displayName">Display name</label>
+        <input id="displayName" maxlength="28" placeholder="What should we call you?">
+        <label for="profileBio">Bio</label>
+        <textarea id="profileBio" maxlength="120" placeholder="Your interests, passions, or a reminder you want to share."></textarea>
+        <label for="profilePronouns">Pronouns (optional)</label>
+        <input id="profilePronouns" maxlength="24" placeholder="e.g. she/her">
+        <button class="primary" type="submit">Save profile ♡</button>
+        <p class="small-note" id="profileMessage" aria-live="polite">Demo profile details stay in this browser session.</p>
+      </form>
+    </section>
+
+    <section id="settings" class="screen">
+      <p class="eyebrow">MAKE YOURSELF AT HOME</p>
+      <h1>App <em>settings.</em></h1>
+      <div class="settings-group">
+        <h2>Preferences</h2>
+        <label class="setting-row"><span><b>Private profile preview</b><small>Show a reminder that personal sharing is your choice.</small></span><input type="checkbox" id="privacyToggle" checked></label>
+        <label class="setting-row"><span><b>Encouragement reminders</b><small>Show supportive prompts around the app.</small></span><input type="checkbox" id="reminderToggle" checked></label>
+        <label class="setting-row"><span><b>Comfortable reading mode</b><small>Increase text spacing for easier reading.</small></span><input type="checkbox" id="readingToggle"></label>
+      </div>
+      <div class="settings-group">
+        <h2>About this project</h2>
+        <p class="about-copy">Beyond the Filter is a student multimedia concept exploring gender expectations, digital identity, and women's self-expression online.</p>
+        <p class="about-copy"><b>Remember:</b> You decide what to share, who gets to see it, and how you define yourself.</p>
+      </div>
+      <button class="secondary" id="resetDemo">Reset demo preferences</button>
+      <p class="small-note">Prototype note: settings and profile edits are demonstrations. They are not connected to an account or online database.</p>
+    </section>
+
+    <footer class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-screen="home"><span>⌂</span>Home</button>
+      <button class="nav-btn" data-screen="explore"><span>⌕</span>Explore</button>
+      <button class="nav-btn" data-screen="story"><span>▤</span>Stories</button>
+      <button class="nav-btn" data-screen="community"><span>♡</span>Community</button>
+      <button class="nav-btn" data-screen="profile"><span>◉</span>Profile</button>
+      <button class="nav-btn" data-screen="settings"><span>⚙</span>Settings</button>
+    </footer>
+    <footer class="credits">BEYOND THE FILTER · A CONCEPTUAL MULTIMEDIA PROTOTYPE</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
